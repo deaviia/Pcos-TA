@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistem Prediksi PCOS{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8f9ff);
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background: #f8d7e8;
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.15);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 14px 28px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+        .logo img {
+            height: 48px;
+            display: block;
+        }
+
+        /* MENU DESKTOP */
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #c64689;
+            text-decoration: none;
+            font-weight: 600;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid #c64689;
+        }
+
+        /* HAMBURGER */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            background: #c64689;
+            height: 3px;
+            width: 26px;
+            margin: 4px 0;
+            border-radius: 2px;
+        }
+
+        /* ================= MOBILE NAVBAR ================= */
+        @media (max-width: 768px) {
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* sembunyikan menu */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+
+                position: absolute;
+                top: 100%;
+                left: 0;
+
+                width: 100%;
+                background: #fde7f1;
+                padding: 18px 0;
+                gap: 18px;
+
+                text-align: center;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            }
+
+            /* tampil saat klik */
+            .nav-links.show {
+                display: flex;
+            }
+        }
+
+        /* ================= CONTENT ================= */
+        .content {
+            padding: 20px;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+    <div class="navbar-inner">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="{{ url_for('static', filename='image/logopcos.png') }}" alt="OvaCare Logo">
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- MENU -->
+        <div class="nav-links" id="navMenu">
+            <a href="{{ url_for('beranda') }}"
+               class="{% if request.path == '/' %}active{% endif %}">
+                Beranda
+            </a>
+
+            <a href="{{ url_for('prediksi') }}"
+               class="{% if request.path == '/prediksi' %}active{% endif %}">
+                Prediksi
+            </a>
+
+            <a href="{{ url_for('saran') }}"
+               class="{% if request.path == '/saran' %}active{% endif %}">
+                Saran
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("show");
+    }
+</script>
+
+</body>
+</html>

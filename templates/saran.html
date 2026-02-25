@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Saran | Sistem Prediksi PCOS{% endblock %}
+
+{% block extra_css %}
+<style>
+        /* ================= CONTAINER ================= */
+        .saran-container {
+            max-width: 1100px;
+            margin: 40px auto 70px;
+            padding: 20px;
+        }
+
+        /* ================= HEADER ================= */
+        .saran-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .saran-header h1 {
+            font-size: 36px;
+            color: #1f2b4d;
+            margin-bottom: 12px;
+        }
+
+        .saran-header p {
+            color: #6b7280;
+            font-size: 15px;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        /* ================= GRID ================= */
+        .saran-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        /* ================= CARD ================= */
+        .saran-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 14px 30px rgba(216, 27, 96, 0.12);
+            transition: 0.3s;
+
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .saran-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(216, 27, 96, 0.25);
+        }
+
+        /* ================= IMAGE WRAPPER (KUNCI RAPI) ================= */
+        .img-box {
+            width: 100%;
+            height: 180px;                 /* SEMUA GAMBAR SAMA */
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f9edf3;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 18px;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;             /* POTONG HALUS & SERAGAM */
+        }
+
+        /* ================= TEXT ================= */
+        .saran-card h3 {
+            color: #e84c8b;
+            font-size: 20px;
+            margin-bottom: 10px;
+            min-height: 48px;               /* JUDUL SEJAJAR */
+        }
+
+        .saran-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #4b5563;
+            margin-top: auto;
+        }
+
+        /* ================= DISCLAIMER ================= */
+        .saran-note {
+            margin-top: 50px;
+            padding: 26px;
+            border-radius: 18px;
+            background: #fde7f1;
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.8;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .saran-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .saran-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .saran-header h1 {
+                font-size: 30px;
+            }
+
+            .img-box {
+                height: 150px;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="saran-container">
+
+    <!-- HEADER -->
+    <div class="saran-header">
+        <h1>🌿 Tips Gaya Hidup Sehat 🍎</h1>
+        <p>
+            Berikut adalah rekomendasi gaya hidup sehat yang dapat membantu
+            mengelola gejala PCOS berdasarkan literatur kesehatan.
+        </p>
+    </div>
+
+    <!-- GRID -->
+    <div class="saran-grid">
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar4.png') }}" alt="Pola Makan">
+            </div>
+            <h3>Pola Makan Seimbang</h3>
+            <p>
+                Konsumsi makanan bergizi seimbang dengan memperbanyak sayur,
+                buah, protein, dan karbohidrat kompleks.
+            </p>
+        </div>
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar5.jpg') }}" alt="Kurangi Gula">
+            </div>
+            <h3>Kurangi Gula & Lemak</h3>
+            <p>
+                Batasi makanan tinggi gula dan lemak jenuh untuk membantu
+                mengontrol berat badan dan sensitivitas insulin.
+            </p>
+        </div>
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar6.jpg') }}" alt="Olahraga">
+            </div>
+            <h3>Olahraga Teratur</h3>
+            <p>
+                Lakukan aktivitas fisik 3–5 kali per minggu seperti jalan cepat,
+                yoga, atau olahraga ringan lainnya.
+            </p>
+        </div>
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar7.jpg') }}" alt="Tidur">
+            </div>
+            <h3>Kualitas Tidur</h3>
+            <p>
+                Tidur yang cukup dan berkualitas membantu menjaga keseimbangan
+                hormon dan kesehatan tubuh.
+            </p>
+        </div>
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar8.jpg') }}" alt="Kelola Stres">
+            </div>
+            <h3>Kelola Stres</h3>
+            <p>
+                Lakukan relaksasi, meditasi, atau aktivitas menyenangkan untuk
+                membantu mengurangi stres berlebih.
+            </p>
+        </div>
+
+        <div class="saran-card">
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='image/gambar9.jpg') }}" alt="Konsultasi Medis">
+            </div>
+            <h3>Konsultasi Medis</h3>
+            <p>
+                Disarankan berkonsultasi dengan tenaga kesehatan untuk
+                pemeriksaan dan penanganan lebih lanjut.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="saran-note">
+        ⚠️ Informasi ini bersifat edukatif dan bertujuan sebagai panduan gaya
+        hidup sehat. Saran yang diberikan <b>bukan diagnosis atau pengganti
+        konsultasi medis</b>. Untuk penanganan PCOS secara tepat, silakan
+        berkonsultasi dengan tenaga kesehatan profesional.
+    </div>
+
+</div>
+
+{% endblock %}

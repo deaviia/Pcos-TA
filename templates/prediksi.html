@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+{% block title %}Prediksi | Sistem Prediksi PCOS{% endblock %}
+
+{% block extra_css %}
+<style>
+        /* ================= CONTAINER ================= */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 22px;
+            box-shadow: 0 12px 28px rgba(216, 27, 96, 0.12);
+        }
+
+        /* ================= JUDUL ================= */
+        h1 {
+            text-align: center;
+            color: #1f2b4d;              /* sama dengan hero */
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        /* ================= FORM ================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: block;
+            color: #374151;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+            background: #fafafa;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #e84c8b;
+            box-shadow: 0 0 0 3px rgba(232, 76, 139, 0.15);
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        /* ================= BUTTON ================= */
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #e84c8b, #d81b60);
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(216, 27, 96, 0.35);
+        }
+
+        /* ================= RESULT ================= */
+        .result-box {
+            margin-top: 40px;
+            padding: 34px;
+            border-radius: 22px;
+            background: #fde7f1;         /* pink soft selaras navbar */
+        }
+
+        .result-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1f2b4d;
+            margin-bottom: 28px;
+        }
+
+        .result-row {
+            display: grid;
+            grid-template-columns: 220px 16px 1fr;
+            align-items: start;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .result-colon {
+            text-align: center;
+        }
+
+        .result-value {
+            font-weight: 500;
+        }
+
+        /* STATUS */
+        .status-value {
+            font-weight: 700;
+            color: #d81b60;
+        }
+
+        /* SKOR */
+        .score {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .score-low {
+            color: #2e7d32;   /* hijau */
+        }
+
+        .score-medium {
+            color: #f9a825;   /* kuning */
+        }
+
+        .score-high {
+            color: #c62828;   /* merah */
+        }
+
+        /* DISCLAIMER */
+        .disclaimer {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .container {
+                padding: 22px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: span 1;
+            }
+
+            .result-row {
+                grid-template-columns: 130px 12px 1fr;
+                font-size: 14px;
+            }
+
+            .score {
+                font-size: 30px;
+            }
+
+            .result-title {
+                font-size: 22px;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+        <h1>Prediksi PCOS</h1>
+        <p class="subtitle">
+            Periksa Status Risiko & Keparahan Gejala PCOS Anda 
+        </p>
+
+    <!-- ================= FORM ================= -->
+    <form method="POST">
+        <div class="grid">
+
+            <div class="full">
+                <label>Pernah didiagnosis PCOS oleh dokter?</label>
+                <select name="riwayat_pcos" required>
+                    <option>Ya</option>
+                    <option>Tidak</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Usia (tahun)</label>
+                <input type="number" name="age" required>
+            </div>
+
+            <div>
+                <label>Berat Badan (kg)</label>
+                <input type="number" name="weight" required>
+            </div>
+
+            <div>
+                <label>Tinggi Badan (cm)</label>
+                <input type="number" name="height" required>
+            </div>
+
+            <div>
+                <label>Golongan Darah</label>
+                <select name="blood">
+                    <option>A</option>
+                    <option>B</option>
+                    <option>AB</option>
+                    <option>O</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Siklus Haid (bulan)</label>
+                <input type="number" name="cycle" required>
+            </div>
+
+            <div>
+                <label>Lama Haid (hari)</label>
+                <input type="number" name="days" required>
+            </div>
+
+            <div>
+                <label>Berat Badan Bertambah?</label>
+                <select name="weight_gain"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Rambut Berlebih</label>
+                <select name="hair"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Kulit Menggelap</label>
+                <select name="dark"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Rambut Rontok</label>
+                <select name="loss"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Jerawat Berlebih</label>
+                <select name="acne"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Fast Food</label>
+                <select name="fastfood"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Olahraga Teratur</label>
+                <select name="exercise"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div>
+                <label>Mood Swing</label>
+                <select name="mood"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+            <div class="full">
+                <label>Menstruasi Teratur</label>
+                <select name="period"><option>Ya</option><option>Tidak</option></select>
+            </div>
+
+        </div>
+
+        <button type="submit">🔍 Prediksi</button>
+    </form>
+
+    <!-- ================= RESULT ================= -->
+    {% if result %}
+        {% if result.skor < 30 %}
+            {% set score_class = 'score-low' %}
+        {% elif result.skor < 70 %}
+            {% set score_class = 'score-medium' %}
+        {% else %}
+            {% set score_class = 'score-high' %}
+        {% endif %}
+
+    <div class="result-box">
+
+        <div class="result-title">Hasil Prediksi Skrining PCOS</div>
+
+        <div class="result-row">
+            <div class="result-label">Status Skrining</div>
+            <div class="result-colon">:</div>
+            <div class="result-value status-value">
+                {{ result.status }}
+            </div>
+        </div>
+
+        <div class="result-row">
+            <div class="result-label">Tingkat Risiko Gejala</div>
+            <div class="result-colon">:</div>
+            <div class="result-value">
+                {{ result.level }}
+            </div>
+        </div>
+
+        <div class="result-row">
+            <div class="result-label">Skor Keparahan Gejala</div>
+            <div class="result-colon">:</div>
+            <div class="result-value">
+                <span class="score {{ score_class }}">
+                    {{ result.skor }}%
+                </span>
+            </div>
+        </div>
+
+        <div class="result-row">
+            <div class="result-label">Interpretasi</div>
+            <div class="result-colon">:</div>
+            <div class="result-value">
+                {{ result.interpretasi }}
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            ⚠️ Hasil ini merupakan estimasi berbasis machine learning
+            berdasarkan gejala dan gaya hidup yang diinputkan pengguna.
+            Aplikasi ini digunakan sebagai <b>alat skrining awal</b> dan
+            <b>bukan diagnosis medis</b>.
+            Untuk memastikan kondisi PCOS, disarankan berkonsultasi dengan
+            <b>tenaga kesehatan</b>.
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
